@@ -1558,7 +1558,10 @@ all =
                         showsPendingAge age =
                             Common.queryView
                                 >> Query.find [ class "build-duration" ]
-                                >> Query.has [ text "pending", text age ]
+                                >> Expect.all
+                                    [ Query.has [ text "pending", text age, attribute (Attr.title "Jan 1 1970 12:00:10 AM") ]
+                                    , Query.hasNot [ text "ago" ]
+                                    ]
                     in
                     case Decode.decodeString Concourse.decodeBuild response of
                         Err err ->
@@ -1570,8 +1573,9 @@ all =
                                 |> Tuple.first
                                 |> tick 70
                                 |> Expect.all
-                                    [ showsPendingAge "1m 0s ago"
-                                    , tick 71 >> showsPendingAge "1m 1s ago"
+                                    [ showsPendingAge "1m 0s"
+                                    , tick 71 >> showsPendingAge "1m 1s"
+                                    , tick (10 + 24 * 60 * 60) >> showsPendingAge "1d 0h"
                                     ]
             , test "when build finishes, shows finished timestamp" <|
                 \_ ->
@@ -1928,7 +1932,7 @@ all =
                             |> Tuple.first
                             |> Common.queryView
                             |> Query.find [ class "build-duration" ]
-                            |> Query.has [ text "pending", text "20s ago" ]
+                            |> Query.has [ text "pending", text "20s", attribute (Attr.title "Jan 1 1970 12:00:50 AM") ]
                 , test "switching tabs updates the build name" <|
                     givenBuildFetched
                         >> Tuple.first

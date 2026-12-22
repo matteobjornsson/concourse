@@ -395,11 +395,16 @@ duration : Session -> Model r -> Views.BuildDuration
 duration session model =
     case ( model.duration.startedAt, model.duration.finishedAt ) of
         ( Nothing, Nothing ) ->
-            if model.status == Concourse.BuildStatus.BuildStatusPending then
-                Views.Pending (Maybe.map (timestamp session.timeZone model.now) model.createdAt)
+            case ( model.status, model.createdAt, model.now ) of
+                ( Concourse.BuildStatus.BuildStatusPending, Just createdAt, Just now ) ->
+                    Views.Pending <|
+                        Just
+                            { elapsed = timespan (max 0 (Duration.between createdAt now))
+                            , createdAt = format session.timeZone createdAt
+                            }
 
-            else
-                Views.Pending Nothing
+                _ ->
+                    Views.Pending Nothing
 
         ( Nothing, Just finished ) ->
             Views.Cancelled (timestamp session.timeZone model.now finished)

@@ -58,7 +58,7 @@ type Widget
 
 
 type BuildDuration
-    = Pending (Maybe Timestamp)
+    = Pending (Maybe { elapsed : Timespan, createdAt : String })
     | Running Timestamp
     | Cancelled Timestamp
     | Finished
@@ -168,12 +168,15 @@ viewDuration buildDuration textColor =
         [ Html.tr []
             [ Html.td [ class "horizontal-cell" ] <|
                 case buildDuration of
-                    Pending createdAt ->
+                    Pending timing ->
                         [ Html.tr []
                             [ Html.td [ class "dict-key" ] [ Html.text "pending" ]
-                            , createdAt
-                                |> Maybe.map viewTimestamp
-                                |> Maybe.withDefault (Html.td [ class "dict-value" ] [])
+                            , case timing of
+                                Just { elapsed, createdAt } ->
+                                    Html.td (title createdAt :: Styles.time) [ Html.text (viewTimespan elapsed) ]
+
+                                Nothing ->
+                                    Html.td [ class "dict-value" ] []
                             ]
                         ]
 
