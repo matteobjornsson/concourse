@@ -732,6 +732,7 @@ sampleOldModel =
                     , finishedAt = Nothing
                     }
                 , reapTime = Nothing
+                , createdAt = Nothing
                 , createdBy = Nothing
                 , comment = ""
                 }
@@ -797,6 +798,7 @@ sampleModel =
     , hasLoadedYet = True
     , notFound = False
     , reapTime = Nothing
+    , createdAt = Nothing
     , createdBy = Nothing
     , comment = Hidden ""
     }

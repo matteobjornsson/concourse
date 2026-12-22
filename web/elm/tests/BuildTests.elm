@@ -665,6 +665,7 @@ all =
                                         , finishedAt = Nothing
                                         }
                                     , reapTime = Nothing
+                                    , createdAt = Nothing
                                     , createdBy = Nothing
                                     , comment = ""
                                     }

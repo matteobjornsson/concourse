@@ -479,6 +479,7 @@ model =
     , scrolledToCurrentBuild = False
     , history = []
     , duration = { startedAt = Nothing, finishedAt = Nothing }
+    , createdAt = Nothing
     , createdBy = Nothing
     , status = BuildStatusPending
     , disableManualTrigger = False

@@ -62,6 +62,7 @@ historyItem model =
     , name = model.name
     , status = model.status
     , duration = model.duration
+    , createdAt = model.createdAt
     , createdBy = model.createdBy
     , comment =
         case model.comment of

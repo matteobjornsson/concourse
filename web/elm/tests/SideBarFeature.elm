@@ -2185,6 +2185,7 @@ iAmLookingAtAOneOffBuildPageOnANonPhoneScreen =
                     , status = BuildStatusStarted
                     , duration = { startedAt = Nothing, finishedAt = Nothing }
                     , reapTime = Nothing
+                    , createdAt = Nothing
                     , createdBy = Nothing
                     , comment = ""
                     }

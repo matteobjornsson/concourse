@@ -208,6 +208,7 @@ type alias Build =
     , teamName : TeamName
     , job : Maybe JobIdentifier
     , status : BuildStatus
+    , createdAt : Maybe Time.Posix
     , duration : BuildDuration
     , comment : String
     , reapTime : Maybe Time.Posix
@@ -231,6 +232,7 @@ encodeBuild build =
          , optionalField "pipeline_instance_vars" encodeInstanceVars (build.job |> Maybe.map .pipelineInstanceVars)
          , optionalField "job_name" Json.Encode.string (build.job |> Maybe.map .jobName)
          , ( "status", build.status |> encodeBuildStatus ) |> Just
+         , optionalField "create_time" (secondsFromDate >> Json.Encode.int) build.createdAt
          , optionalField "start_time" (secondsFromDate >> Json.Encode.int) build.duration.startedAt
          , optionalField "end_time" (secondsFromDate >> Json.Encode.int) build.duration.finishedAt
          , ( "comment", build.comment |> Json.Encode.string ) |> Just
@@ -267,6 +269,7 @@ decodeBuild =
                 )
             )
         |> andMap (Json.Decode.field "status" decodeBuildStatus)
+        |> andMap (Json.Decode.maybe (Json.Decode.field "create_time" (Json.Decode.map dateFromSeconds Json.Decode.int)))
         |> andMap
             (Json.Decode.succeed BuildDuration
                 |> andMap (Json.Decode.maybe (Json.Decode.field "start_time" (Json.Decode.map dateFromSeconds Json.Decode.int)))

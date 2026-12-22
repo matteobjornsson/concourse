@@ -24,6 +24,7 @@ type alias Model r =
         , scrolledToCurrentBuild : Bool
         , history : List HistoryItem
         , duration : Concourse.BuildDuration
+        , createdAt : Maybe Time.Posix
         , createdBy : Concourse.BuildCreatedBy
         , status : BuildStatus.BuildStatus
         , disableManualTrigger : Bool
@@ -41,6 +42,7 @@ type alias HistoryItem =
     , name : String
     , status : BuildStatus.BuildStatus
     , duration : Concourse.BuildDuration
+    , createdAt : Maybe Time.Posix
     , createdBy : Concourse.BuildCreatedBy
     , comment : String
     }

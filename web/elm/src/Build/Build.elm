@@ -126,6 +126,7 @@ init flags =
           , hasLoadedYet = False
           , notFound = False
           , reapTime = Nothing
+          , createdAt = Nothing
           , createdBy = Nothing
           }
         , [ GetCurrentTime

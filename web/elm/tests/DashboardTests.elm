@@ -2138,6 +2138,7 @@ jobWithNameTransitionedAt jobName transitionedAt status =
                 , finishedAt = Nothing
                 }
             , reapTime = Nothing
+            , createdAt = Nothing
             , createdBy = Nothing
             , comment = ""
             }
@@ -2155,6 +2156,7 @@ jobWithNameTransitionedAt jobName transitionedAt status =
                         , finishedAt = Just <| t
                         }
                     , reapTime = Nothing
+                    , createdAt = Nothing
                     , createdBy = Nothing
                     , comment = ""
                     }
@@ -2190,6 +2192,7 @@ circularJobs =
                     , finishedAt = Nothing
                     }
                 , reapTime = Nothing
+                , createdAt = Nothing
                 , createdBy = Nothing
                 , comment = ""
                 }
@@ -2205,6 +2208,7 @@ circularJobs =
                     , finishedAt = Just <| Time.millisToPosix 0
                     }
                 , reapTime = Nothing
+                , createdAt = Nothing
                 , createdBy = Nothing
                 , comment = ""
                 }
@@ -2241,6 +2245,7 @@ circularJobs =
                     , finishedAt = Nothing
                     }
                 , reapTime = Nothing
+                , createdAt = Nothing
                 , createdBy = Nothing
                 , comment = ""
                 }
@@ -2256,6 +2261,7 @@ circularJobs =
                     , finishedAt = Just <| Time.millisToPosix 0
                     }
                 , reapTime = Nothing
+                , createdAt = Nothing
                 , createdBy = Nothing
                 , comment = ""
                 }

@@ -50,6 +50,7 @@ type alias ShortcutsModel r =
         , status : BuildStatus.BuildStatus
         , isTriggerBuildKeyDown : Bool
         , duration : Concourse.BuildDuration
+        , createdAt : Maybe Time.Posix
         , createdBy : Concourse.BuildCreatedBy
     }
 

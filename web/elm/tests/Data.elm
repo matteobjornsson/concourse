@@ -543,6 +543,7 @@ build status =
                 Just <| Time.millisToPosix 0
         }
     , reapTime = Nothing
+    , createdAt = Nothing
     , createdBy = Just <| "some-one"
     , comment = "Test Comment"
     }
@@ -576,6 +577,7 @@ jobBuild status =
                 Just <| Time.millisToPosix 0
         }
     , reapTime = Nothing
+    , createdAt = Nothing
     , createdBy = Just <| "some-one"
     , comment = "Test Comment"
     }

@@ -311,6 +311,7 @@ historyItem model =
     , name = model.name
     , status = model.status
     , duration = model.duration
+    , createdAt = model.createdAt
     , createdBy = model.createdBy
     , comment =
         case model.comment of
@@ -377,6 +378,7 @@ changeToBuild pageType ( model, effects ) =
                                     , status = b.status
                                     , duration = b.duration
                                     , name = b.name
+                                    , createdAt = b.createdAt
                                     , createdBy = b.createdBy
                                     , comment = commentBar
                                 }
@@ -736,6 +738,7 @@ handleCallback callback ( model, effects ) =
                      , name = b.name
                      , status = b.status
                      , duration = b.duration
+                     , createdAt = b.createdAt
                      , createdBy = b.createdBy
                      , comment = b.comment
                      }
@@ -805,6 +808,7 @@ handleBuildFetched b ( model, effects ) =
                     , name = b.name
                     , status = b.status
                     , duration = b.duration
+                    , createdAt = b.createdAt
                     , createdBy = b.createdBy
                     , comment = b.comment
                     }
@@ -815,6 +819,7 @@ handleBuildFetched b ( model, effects ) =
             , job = b.job
             , id = b.id
             , name = b.name
+            , createdAt = b.createdAt
             , createdBy = b.createdBy
             , comment = commentBar
           }
@@ -852,6 +857,7 @@ handleHistoryFetched history ( model, effects ) =
                                         , name = b.name
                                         , status = b.status
                                         , duration = b.duration
+                                        , createdAt = b.createdAt
                                         , createdBy = b.createdBy
                                         , comment = b.comment
                                         }
