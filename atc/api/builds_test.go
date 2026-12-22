@@ -618,6 +618,25 @@ var _ = Describe("Builds API", func() {
 							Expect(response).Should(IncludeHeaderEntries(expectedHeaderEntries))
 						})
 
+						Context("when the build is pending", func() {
+							BeforeEach(func() {
+								build.StatusReturns(db.BuildStatusPending)
+								build.CreateTimeReturns(time.Unix(42, 0))
+								build.StartTimeReturns(time.Time{})
+								build.EndTimeReturns(time.Time{})
+								build.ReapTimeReturns(time.Time{})
+							})
+
+							It("returns the creation time before the build starts", func() {
+								Expect(response.StatusCode).To(Equal(http.StatusOK))
+								var body map[string]any
+								Expect(json.NewDecoder(response.Body).Decode(&body)).To(Succeed())
+								Expect(body).To(HaveKeyWithValue("status", "pending"))
+								Expect(body).To(HaveKeyWithValue("create_time", float64(42)))
+								Expect(body).NotTo(HaveKey("start_time"))
+							})
+						})
+
 						It("returns the build with the given build_id", func() {
 							Expect(dbBuildFactory.BuildForAPICallCount()).To(Equal(1))
 							buildID := dbBuildFactory.BuildForAPIArgsForCall(0)

@@ -54,6 +54,10 @@ func Build(build db.BuildForAPI, job db.Job, access accessor.Access) atc.Build {
 		}
 	}
 
+	if createTime := build.CreateTime(); !createTime.IsZero() {
+		atcBuild.CreateTime = createTime.Unix()
+	}
+
 	if !build.StartTime().IsZero() {
 		atcBuild.StartTime = build.StartTime().Unix()
 	}

@@ -27,6 +27,7 @@ type Build struct {
 	PipelineID           int           `json:"pipeline_id,omitempty"`
 	PipelineName         string        `json:"pipeline_name,omitempty"`
 	PipelineInstanceVars InstanceVars  `json:"pipeline_instance_vars,omitempty"`
+	CreateTime           int64         `json:"create_time,omitempty"`
 	StartTime            int64         `json:"start_time,omitempty"`
 	EndTime              int64         `json:"end_time,omitempty"`
 	ReapTime             int64         `json:"reap_time,omitempty"`
