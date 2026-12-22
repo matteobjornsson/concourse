@@ -44,6 +44,8 @@ type BuildForAPI interface {
 	HasPlan() bool
 
 	Comment() string
+	// CreateTime is zero for in-memory checks reconstructed without a creation time.
+	CreateTime() time.Time
 	StartTime() time.Time
 	EndTime() time.Time
 	ReapTime() time.Time

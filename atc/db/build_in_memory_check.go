@@ -66,6 +66,7 @@ func (b *inMemoryCheckBuildForApi) Pipeline() (Pipeline, bool, error) { return b
 func (b *inMemoryCheckBuildForApi) ResourceID() int                   { return b.resourceId }
 func (b *inMemoryCheckBuildForApi) ResourceName() string              { return b.resourceName }
 func (b *inMemoryCheckBuildForApi) ResourceTypeID() int               { return 0 }
+func (b *inMemoryCheckBuildForApi) CreateTime() time.Time             { return time.Time{} }
 func (b *inMemoryCheckBuildForApi) StartTime() time.Time              { return b.startTime }
 func (b *inMemoryCheckBuildForApi) EndTime() time.Time                { return b.endTime }
 func (b *inMemoryCheckBuildForApi) Status() BuildStatus               { return b.status }
