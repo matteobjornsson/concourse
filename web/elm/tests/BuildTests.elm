@@ -1545,6 +1545,34 @@ all =
                     >> Common.queryView
                     >> Query.find [ id "build-header" ]
                     >> Query.has [ style "display" "flex" ]
+            , test "pending time updates each second from the build creation time" <|
+                \_ ->
+                    let
+                        response =
+                            """{"id":1,"name":"1","team_name":"t","status":"pending","create_time":10}"""
+
+                        tick seconds =
+                            Application.handleDelivery (ClockTicked OneSecond (Time.millisToPosix (seconds * 1000)))
+                                >> Tuple.first
+
+                        showsPendingAge age =
+                            Common.queryView
+                                >> Query.find [ class "build-duration" ]
+                                >> Query.has [ text "pending", text age ]
+                    in
+                    case Decode.decodeString Concourse.decodeBuild response of
+                        Err err ->
+                            Expect.fail (Decode.errorToString err)
+
+                        Ok build ->
+                            Common.init "/builds/1"
+                                |> Application.handleCallback (Callback.BuildFetched (Ok build))
+                                |> Tuple.first
+                                |> tick 70
+                                |> Expect.all
+                                    [ showsPendingAge "1m 0s ago"
+                                    , tick 71 >> showsPendingAge "1m 1s ago"
+                                    ]
             , test "when build finishes, shows finished timestamp" <|
                 \_ ->
                     Common.init "/teams/t/pipelines/p/jobs/j/builds/1"
@@ -1865,6 +1893,42 @@ all =
                         >> Tuple.second
                         >> Common.contains
                             (Effects.NavigateTo "/teams/t/pipelines/p/jobs/j/builds/2")
+                , test "switching tabs shows the cached build's pending time before it is fetched" <|
+                    \_ ->
+                        let
+                            pending =
+                                Data.jobBuild BuildStatusPending
+
+                            first =
+                                { pending | createdAt = Just (Time.millisToPosix 10000) }
+
+                            second =
+                                { pending | id = 2, name = "2", createdAt = Just (Time.millisToPosix 50000) }
+
+                            history =
+                                { pagination = { previousPage = Nothing, nextPage = Nothing }
+                                , content = [ second, first ]
+                                }
+                        in
+                        Common.init "/teams/t/pipelines/p/jobs/j/builds/1"
+                            |> Application.handleCallback (Callback.BuildFetched (Ok first))
+                            |> Tuple.first
+                            |> Application.handleCallback (Callback.BuildHistoryFetched (Ok history))
+                            |> Tuple.first
+                            |> Application.handleDelivery (ClockTicked OneSecond (Time.millisToPosix 70000))
+                            |> Tuple.first
+                            |> Application.handleDelivery
+                                (RouteChanged <|
+                                    Routes.Build
+                                        { id = Data.jobBuildId |> Data.withBuildName "2"
+                                        , highlight = Routes.HighlightNothing
+                                        , groups = []
+                                        }
+                                )
+                            |> Tuple.first
+                            |> Common.queryView
+                            |> Query.find [ class "build-duration" ]
+                            |> Query.has [ text "pending", text "20s ago" ]
                 , test "switching tabs updates the build name" <|
                     givenBuildFetched
                         >> Tuple.first

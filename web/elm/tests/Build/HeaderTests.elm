@@ -93,7 +93,7 @@ all =
                         }
                         |> .leftWidgets
                         |> Common.contains
-                            (Views.Duration <| Views.Pending)
+                            (Views.Duration <| Views.Pending Nothing)
             , test "running build has running time" <|
                 \_ ->
                     Header.header session

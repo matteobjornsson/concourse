@@ -58,7 +58,7 @@ type Widget
 
 
 type BuildDuration
-    = Pending
+    = Pending (Maybe Timestamp)
     | Running Timestamp
     | Cancelled Timestamp
     | Finished
@@ -168,10 +168,12 @@ viewDuration buildDuration textColor =
         [ Html.tr []
             [ Html.td [ class "horizontal-cell" ] <|
                 case buildDuration of
-                    Pending ->
+                    Pending createdAt ->
                         [ Html.tr []
                             [ Html.td [ class "dict-key" ] [ Html.text "pending" ]
-                            , Html.td [ class "dict-value" ] []
+                            , createdAt
+                                |> Maybe.map viewTimestamp
+                                |> Maybe.withDefault (Html.td [ class "dict-value" ] [])
                             ]
                         ]
 
